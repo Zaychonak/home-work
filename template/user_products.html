@@ -1,0 +1,312 @@
+<!-- 
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Мои товары</title>
+</head>
+<body>
+
+    <h1>Товары пользователя</h1>
+
+    {% for pro in products %}
+        <div>
+            <h3>{{ pro.name }}</h3>
+
+            <p>Цена: {{ pro.price }}</p>
+
+            <p>Категория: {{ pro.category }}</p>
+
+            {% if pro.images %}
+                <img src="{{ pro.images.url }}"
+                     alt="{{ pro.name }}"
+                     width="200">
+            {% endif %}
+            <a href="{% url 'update_product' pro.id %}"><button type="submit">Update Product</button></a>
+            <a href="{% url 'delete_product' pro.id %}"><button type="submit">Delete Product</button></a>
+
+        </div>
+
+        <hr>
+    {% empty %}
+        <p>У этого пользователя пока нет товаров.</p>
+    {% endfor %}
+
+</body>
+</html> -->
+
+
+
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Мои товары | Lotus</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #fff7fa;
+            color: #49333d;
+        }
+
+        header {
+            background: #ffffff;
+            padding: 22px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #f4dce7;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            color: #d65b91;
+            letter-spacing: 2px;
+        }
+
+        header a {
+            text-decoration: none;
+            color: #a74776;
+            font-weight: bold;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 45px auto;
+            padding: 0 20px;
+        }
+
+        .heading {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .heading h1 {
+            font-size: 34px;
+            color: #bd4d82;
+            margin-bottom: 10px;
+        }
+
+        .heading p {
+            color: #947481;
+        }
+
+        .products {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 25px;
+        }
+
+        .product-card {
+            background: white;
+            border: 1px solid #f3dce6;
+            border-radius: 18px;
+            padding: 18px;
+            box-shadow: 0 5px 18px rgba(180, 91, 130, 0.08);
+            transition: 0.25s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(180, 91, 130, 0.15);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            border-radius: 13px;
+            background: #fff0f5;
+            margin-bottom: 16px;
+        }
+
+        .no-image {
+            height: 220px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #fff0f5;
+            border-radius: 13px;
+            color: #c783a2;
+            margin-bottom: 16px;
+        }
+
+        .product-card h3 {
+            font-size: 20px;
+            margin-bottom: 12px;
+            color: #713d56;
+        }
+
+        .price {
+            color: #d65b91;
+            font-weight: bold;
+            font-size: 19px;
+            margin-bottom: 10px;
+        }
+
+        .category {
+            color: #927582;
+            margin-bottom: 18px;
+        }
+
+        .actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn {
+            flex: 1;
+            text-align: center;
+            padding: 11px 8px;
+            border-radius: 9px;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: bold;
+            border: none;
+            cursor: pointer;
+        }
+
+        .update-btn {
+            background: #fce3ee;
+            color: #b34478;
+        }
+
+        .delete-btn {
+            background: #d65b91;
+            color: white;
+        }
+
+        .btn:hover {
+            opacity: 0.8;
+        }
+
+        .empty {
+            text-align: center;
+            background: white;
+            border-radius: 18px;
+            padding: 45px 20px;
+            color: #947481;
+            border: 1px solid #f3dce6;
+        }
+
+        .empty h2 {
+            color: #bd4d82;
+            margin-bottom: 12px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #a98a99;
+            margin-top: 50px;
+        }
+
+        @media (max-width: 500px) {
+            header {
+                padding: 18px;
+            }
+
+            .heading h1 {
+                font-size: 27px;
+            }
+
+            .actions {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">Lotus ♡</div>
+        <a href="{% url 'profile' %}">Мой профиль</a>
+    </header>
+
+    <main class="container">
+
+        <div class="heading">
+            <h1>Мои товары ♡</h1>
+            <p>Все твои товары в одном месте</p>
+        </div>
+
+        {% if products %}
+            <div class="products">
+
+                {% for pro in products %}
+                    <div class="product-card">
+
+                        {% if pro.images %}
+                            <img
+                                class="product-image"
+                                src="{{ pro.images.url }}"
+                                alt="{{ pro.name }}"
+                            >
+                        {% else %}
+                            <div class="no-image">Нет фотографии ♡</div>
+                        {% endif %}
+
+                        <h3>{{ pro.name }}</h3>
+
+                        <p class="price">{{ pro.price }}</p>
+
+                        <p class="category">
+                            Категория: {{ pro.category }}
+                        </p>
+
+                        <div class="actions">
+                            <a
+                                class="btn update-btn"
+                                href="{% url 'update_product' pro.id %}"
+                            >
+                                Изменить
+                            </a>
+
+                            <form
+                                method="post"
+                                action="{% url 'delete_product' pro.id %}"
+                                style="flex: 1;"
+                                onsubmit="return confirm('Удалить этот товар?');"
+                            >
+                                {% csrf_token %}
+                                <button
+                                    class="btn delete-btn"
+                                    type="submit"
+                                    style="width: 100%;"
+                                >
+                                    Удалить
+                                </button>
+                            </form>
+                        </div>
+
+                    </div>
+                {% endfor %}
+
+            </div>
+
+        {% else %}
+            <div class="empty">
+                <h2>Пока здесь пусто ♡</h2>
+                <p>Ты ещё не добавила ни одного товара.</p>
+            </div>
+        {% endif %}
+
+    </main>
+
+    <footer>
+        © Lotus — with love ♡
+    </footer>
+
+</body>
+</html>

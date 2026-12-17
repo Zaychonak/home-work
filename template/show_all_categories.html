@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Категории | Lotus</title>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --pink: #f34c70; --bg: #fff6f8; --border: #f1dce2;
+            --text: #211c20; --muted: #81767b; --white: #ffffff;
+        }
+        body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); }
+        a { text-decoration: none; color: inherit; }
+        .container { width: min(1050px, 92%); margin: auto; }
+        header { background: white; border-bottom: 1px solid var(--border); }
+        .header { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+        .logo { font-family: 'Playfair Display', serif; font-size: 28px; font-weight: 700; }
+        .logo span { display: inline-grid; place-items: center; width: 29px; height: 29px; margin-right: 6px; border-radius: 50%; background: var(--pink); color: white; font-family: 'Inter', sans-serif; font-size: 14px; }
+        .header-links { display: flex; gap: 22px; font-size: 13px; }
+        .header-links a:hover { color: var(--pink); }
+        .categories-section { padding: 40px 0 75px; }
+        .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 15px; margin-bottom: 26px; }
+        .section-heading h2 { font-size: 30px; }
+        .section-heading p { margin-top: 9px; color: var(--muted); font-size: 12px; }
+        .category-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+        .category-card { display: block; background: white; border: 1px solid var(--border); border-radius: 14px; overflow: hidden; transition: transform .25s, box-shadow .25s; }
+        .category-card:hover { transform: translateY(-6px); box-shadow: 0 14px 28px #c58d9b20; }
+        .category-image { height: 230px; overflow: hidden; background: #f6e6eb; }
+        .category-image img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s; }
+        .category-card:hover .category-image img { transform: scale(1.06); }
+        .category-info { padding: 17px 15px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+        .category-info h3 { font-size: 18px; margin-bottom: 7px; }
+        .category-info p { color: var(--muted); font-size: 11px; }
+        .arrow { width: 34px; height: 34px; min-width: 34px; display: grid; place-items: center; border-radius: 50%; background: #ffe4ea; color: var(--pink); transition: .2s; }
+        .category-card:hover .arrow { background: var(--pink); color: white; }
+        .empty { grid-column: 1 / -1; text-align: center; background: white; border: 1px solid var(--border); border-radius: 14px; padding: 55px 20px; }
+        .empty-icon { font-size: 48px; margin-bottom: 15px; }
+        .empty h3 { font-size: 24px; margin-bottom: 10px; }
+        .empty p { color: var(--muted); font-size: 13px; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container header">
+            <a href="/" class="logo"><span>L</span>Lotus</a>
+            <div class="header-links">
+                <a href="/create_category/">+ Добавить категорию</a>
+                <a href="/create_product/">+ Добавить товар</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="container categories-section">
+        <div class="section-heading">
+            <div>
+                <h2>Категории товаров</h2>
+                <p>Выберите интересующий вас раздел</p>
+            </div>
+        </div>
+
+        <div class="category-grid">
+            {% for coteg in category %}
+                <a href="{% url 'product' coteg.id %}" class="category-card">
+                    <div class="category-image">
+                        {% if coteg.images %}
+                            <img src="{{ coteg.images.url }}" alt="{{ coteg.name }}">
+                        {% else %}
+                            <div style="display: grid; place-items: center; height: 100%; color: var(--muted); font-size: 13px;">
+                                Нет фото
+                            </div>
+                        {% endif %}
+                    </div>
+                    <div class="category-info">
+                        <div>
+                            <h3>{{ coteg.name }}</h3>
+                            <p>Перейти к товарам</p>
+                        </div>
+                        <div class="arrow">→</div>
+                    </div>
+                </a>
+            {% empty %}
+                <div class="empty">
+                    <div class="empty-icon">🌸</div>
+                    <h3>Категорий пока нет</h3>
+                    <p>Добавьте первую категорию с помощью кнопки вверху страницы.</p>
+                </div>
+            {% endfor %}
+        </div>
+    </main>
+
+</body>
+</html>

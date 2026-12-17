@@ -1,0 +1,730 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Товары категории {{ category.name }}</title>
+</head>
+<body>
+    <h1>Категория: {{ category.name }}</h1>
+
+    <div class="products-grid">
+        {% for product in products %}
+            <div class="product-item" style="display: inline-block; margin: 10px; border: 1px solid #ccc; padding: 10px; width: 200px; vertical-align: top;">
+                <img src="{{ product.images.url }}" alt="" width="200px">
+                <p><strong>{{ product.name }}</strong></p>
+                <p>Цена: {{ product.price }} сомони</p>
+                <a href="{% url 'show_products' product.id %}"><button>Подробнее</button></a>
+            </div>
+        {% empty %}
+            <p>В этой категории пока нет товаров.</p>
+        {% endfor %}
+    </div>
+
+</body>
+</html> -->
+
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{{ category.name }} | Lotus</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --pink: #f34c70;
+            --light-pink: #fff6f8;
+            --border: #f1dce2;
+            --text: #211c20;
+            --muted: #81767b;
+            --white: #ffffff;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--light-pink);
+            color: var(--text);
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .container {
+            width: min(1050px, 92%);
+            margin: auto;
+        }
+
+        /* HEADER */
+
+        header {
+            background: white;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .header {
+            min-height: 76px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            font-weight: 700;
+        }
+
+        .logo span {
+            display: inline-grid;
+            place-items: center;
+            width: 29px;
+            height: 29px;
+            border-radius: 50%;
+            background: var(--pink);
+            color: white;
+            font-family: 'Inter', sans-serif;
+            font-size: 14px;
+            margin-right: 6px;
+        }
+
+        .header-links {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            font-size: 13px;
+        }
+
+        .header-links a:hover {
+            color: var(--pink);
+        }
+
+        .nav {
+            background: white;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .nav-inner {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            padding: 10px 0;
+        }
+
+        .nav a {
+            text-align: center;
+            padding: 12px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 600;
+            transition: .2s;
+        }
+
+        .nav a:hover {
+            color: var(--pink);
+            background: var(--light-pink);
+        }
+
+        /* BREADCRUMBS */
+
+        .breadcrumbs {
+            padding: 28px 0 20px;
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .breadcrumbs a:hover {
+            color: var(--pink);
+        }
+
+        .separator {
+            padding: 0 9px;
+            color: #c7aeb6;
+        }
+
+        /* CATEGORY HERO */
+
+        .category-hero {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            gap: 40px;
+            padding: 25px 0 55px;
+        }
+
+        .eyebrow {
+            color: var(--pink);
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Playfair Display', serif;
+        }
+
+        h1 {
+            font-size: clamp(34px, 4vw, 48px);
+            line-height: 1.2;
+            margin-bottom: 18px;
+        }
+
+        .category-description {
+            color: var(--muted);
+            line-height: 1.8;
+            font-size: 14px;
+            margin-bottom: 25px;
+        }
+
+        .button {
+            display: inline-block;
+            background: var(--pink);
+            color: white;
+            border: none;
+            border-radius: 9px;
+            padding: 13px 20px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: .2s;
+        }
+
+        .button:hover {
+            background: #df365c;
+            transform: translateY(-2px);
+        }
+
+        .hero-image {
+            height: 320px;
+            border-radius: 20px;
+            overflow: hidden;
+            background: #f6e1e7;
+        }
+
+        .hero-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* PRODUCTS */
+
+        .products-section {
+            padding-bottom: 75px;
+        }
+
+        .section-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: end;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .section-top h2 {
+            font-size: 29px;
+        }
+
+        .count {
+            color: var(--muted);
+            font-size: 12px;
+            margin-top: 9px;
+        }
+
+        .back-link {
+            color: var(--pink);
+            font-size: 12px;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 15px;
+        }
+
+        .product-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 13px;
+            overflow: hidden;
+            transition: .25s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 25px #c58d9b20;
+        }
+
+        .product-image {
+            height: 225px;
+            overflow: hidden;
+            background: #f5e6eb;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform .4s;
+        }
+
+        .product-card:hover .product-image img {
+            transform: scale(1.05);
+        }
+
+        .product-info {
+            padding: 14px;
+        }
+
+        .product-tag {
+            display: inline-block;
+            color: #279e7c;
+            background: #e2f8f0;
+            border-radius: 20px;
+            padding: 5px 9px;
+            font-size: 9px;
+            margin-bottom: 10px;
+        }
+
+        .product-name {
+            font-size: 16px;
+            line-height: 1.5;
+            min-height: 48px;
+            margin-bottom: 12px;
+        }
+
+        .product-bottom {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .price {
+            font-size: 15px;
+            font-weight: 700;
+        }
+
+        .details-btn {
+            display: inline-grid;
+            place-items: center;
+            width: 36px;
+            height: 36px;
+            background: var(--pink);
+            color: white;
+            border-radius: 10px;
+            font-size: 17px;
+        }
+
+        .details-btn:hover {
+            background: #df365c;
+        }
+
+        .empty {
+            grid-column: 1 / -1;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 55px 20px;
+            text-align: center;
+        }
+
+        .empty-icon {
+            font-size: 45px;
+            margin-bottom: 15px;
+        }
+
+        .empty h3 {
+            font-size: 23px;
+            margin-bottom: 10px;
+        }
+
+        .empty p {
+            color: var(--muted);
+            font-size: 13px;
+            margin-bottom: 20px;
+        }
+
+        /* BOTTOM BANNER */
+
+        .banner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            padding: 30px;
+            border-radius: 16px;
+            background: var(--pink);
+            color: white;
+            margin-bottom: 65px;
+        }
+
+        .banner h2 {
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+
+        .banner p {
+            font-size: 12px;
+            line-height: 1.8;
+            opacity: .9;
+        }
+
+        .banner .button {
+            background: white;
+            color: var(--pink);
+            white-space: nowrap;
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: white;
+            border-top: 1px solid var(--border);
+            padding: 35px 0 20px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr 1fr;
+            gap: 30px;
+            padding-bottom: 28px;
+        }
+
+        .footer-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 22px;
+            margin-bottom: 12px;
+        }
+
+        .footer-title span {
+            color: var(--pink);
+        }
+
+        .footer-description,
+        .footer-column a,
+        .footer-column p {
+            display: block;
+            color: var(--muted);
+            font-size: 11px;
+            line-height: 2;
+        }
+
+        .footer-column h4 {
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 12px;
+        }
+
+        .footer-column a:hover {
+            color: var(--pink);
+        }
+
+        .copyright {
+            border-top: 1px solid var(--border);
+            padding-top: 18px;
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            font-size: 10px;
+            color: var(--muted);
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 850px) {
+            .products-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .product-image {
+                height: 250px;
+            }
+
+            .category-hero {
+                gap: 22px;
+            }
+
+            .hero-image {
+                height: 270px;
+            }
+
+            .footer-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 560px) {
+            .header {
+                min-height: 65px;
+            }
+
+            .logo {
+                font-size: 23px;
+            }
+
+            .header-links {
+                gap: 10px;
+                font-size: 11px;
+            }
+
+            .category-hero {
+                grid-template-columns: 1fr;
+                padding-top: 10px;
+            }
+
+            h1 {
+                font-size: 36px;
+            }
+
+            .hero-image {
+                height: 280px;
+            }
+
+            .section-top h2 {
+                font-size: 23px;
+            }
+
+            .product-image {
+                height: 175px;
+            }
+
+            .product-info {
+                padding: 10px;
+            }
+
+            .product-name {
+                font-size: 14px;
+            }
+
+            .banner {
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 24px;
+            }
+
+            .footer-grid {
+                gap: 24px 15px;
+            }
+
+            .copyright {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="container header">
+        <a href="{% url 'home' %}" class="logo">
+            <span>L</span>Lotus
+        </a>
+
+        <div class="header-links">
+            <a href="{% url 'home' %}">Главная</a>
+            <a href="{% url 'show_all_categories' %}">Категории</a>
+            <a href="{% url 'show_all_products' %}">Каталог</a>
+        </div>
+    </div>
+</header>
+
+<div class="nav">
+    <div class="container nav-inner">
+        <a href="{% url 'show_all_products' %}">Все товары</a>
+        <a href="{% url 'show_all_categories' %}">Все категории</a>
+    </div>
+</div>
+
+<main class="container">
+
+    <div class="breadcrumbs">
+        <a href="{% url 'home' %}">Главная</a>
+        <span class="separator">/</span>
+        <a href="{% url 'show_all_categories' %}">Категории</a>
+        <span class="separator">/</span>
+        <span>{{ category.name }}</span>
+    </div>
+
+    <section class="category-hero">
+        <div>
+            <div class="eyebrow">Коллекция Lotus</div>
+
+            <h1>{{ category.name }}</h1>
+
+            <p class="category-description">
+                Найдите идеальный букет для особенного момента.
+                Красивые цветы, нежные оттенки и композиции,
+                которые помогают выразить ваши чувства.
+            </p>
+
+            <a href="#products" class="button">Смотреть букеты →</a>
+        </div>
+
+        <div class="hero-image">
+            {% if category.images %}
+                <img src="{{ category.images.url }}"
+                     alt="{{ category.name }}">
+            {% else %}
+                <div style="height:100%;display:grid;place-items:center;font-size:90px;">
+                    💐
+                </div>
+            {% endif %}
+        </div>
+    </section>
+
+    <section class="products-section" id="products">
+
+        <div class="section-top">
+            <div>
+                <div class="eyebrow">Наш каталог</div>
+                <h2>Цветы для вас</h2>
+                <p class="count">
+                    Букеты и композиции из категории «{{ category.name }}»
+                </p>
+            </div>
+
+            <a href="{% url 'show_all_products' %}" class="back-link">
+                Все товары →
+            </a>
+        </div>
+
+        <div class="products-grid">
+
+            {% for product in products %}
+                <article class="product-card">
+
+                    <a href="{% url 'show_products' product.id %}">
+                        <div class="product-image">
+                            {% if product.images %}
+                                <img src="{{ product.images.url }}"
+                                     alt="{{ product.name }}"
+                                     loading="lazy">
+                            {% else %}
+                                <div style="height:100%;display:grid;place-items:center;font-size:60px;">
+                                    🌹
+                                </div>
+                            {% endif %}
+                        </div>
+                    </a>
+
+                    <div class="product-info">
+                        <span class="product-tag">Для вас ♡</span>
+
+                        <h3 class="product-name">
+                            {{ product.name }}
+                        </h3>
+
+                        <div class="product-bottom">
+                            <span class="price">
+                                {{ product.price }} с.
+                            </span>
+
+                            <a href="{% url 'show_products' product.id %}"
+                               class="details-btn"
+                               aria-label="Подробнее о товаре">↗</a>
+                        </div>
+                    </div>
+
+                </article>
+
+            {% empty %}
+                <div class="empty">
+                    <div class="empty-icon">🌷</div>
+                    <h3>Пока здесь пусто</h3>
+                    <p>
+                        В этой категории ещё нет товаров.
+                        Загляните в другие коллекции Lotus.
+                    </p>
+                    <a href="{% url 'show_all_categories' %}" class="button">
+                        Другие категории
+                    </a>
+                </div>
+            {% endfor %}
+
+        </div>
+    </section>
+
+    <section class="banner">
+        <div>
+            <h2>Цветы говорят за вас ♡</h2>
+            <p>
+                Выберите букет, который подарит улыбку
+                и сделает чей-то день особенным.
+            </p>
+        </div>
+
+        <a href="{% url 'show_all_products' %}" class="button">
+            Выбрать букет →
+        </a>
+    </section>
+
+</main>
+
+<footer>
+    <div class="container">
+
+        <div class="footer-grid">
+
+            <div>
+                <div class="footer-title">
+                    <span>●</span> Lotus
+                </div>
+
+                <p class="footer-description">
+                    Красивые цветы для важных моментов.
+                    Выбирайте с любовью и дарите радость.
+                </p>
+            </div>
+
+            <div class="footer-column">
+                <h4>Покупателям</h4>
+                <a href="{% url 'home' %}">Главная</a>
+                <a href="{% url 'show_all_products' %}">Каталог</a>
+                <a href="{% url 'show_all_categories' %}">Категории</a>
+            </div>
+
+            <div class="footer-column">
+                <h4>Коллекции</h4>
+                <a href="{% url 'show_all_products' %}">Букеты</a>
+                <a href="{% url 'show_all_categories' %}">Цветы</a>
+            </div>
+
+            <div class="footer-column">
+                <h4>Контакты</h4>
+                <p>📍 Душанбе</p>
+                <p>Спасибо, что выбираете Lotus ♡</p>
+            </div>
+
+        </div>
+
+        <div class="copyright">
+            <span>© 2026 Lotus</span>
+            <span>Создано с любовью ♡</span>
+        </div>
+
+    </div>
+</footer>
+
+</body>
+</html>

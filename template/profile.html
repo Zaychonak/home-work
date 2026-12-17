@@ -1,0 +1,194 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Welcame {{ request.user.username }}</h1>
+
+    <h3>+product</h3>
+    <a href="{% url 'create_product'%}"><button>Create PProduct</button></a>
+
+    <a href="{% url 'user_products' %}">Your Products</a>
+
+</body>
+</html> -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile | Lotus</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #fff7fa;
+            color: #49333d;
+            min-height: 100vh;
+        }
+
+        header {
+            background: white;
+            padding: 22px 8%;
+            border-bottom: 1px solid #f4dce7;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            color: #d65b91;
+            letter-spacing: 2px;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: 60px auto;
+            padding: 20px;
+        }
+
+        .profile-card {
+            background: white;
+            border: 1px solid #f3dce6;
+            border-radius: 22px;
+            padding: 45px 30px;
+            text-align: center;
+            box-shadow: 0 8px 25px rgba(180, 91, 130, 0.09);
+        }
+
+        .avatar {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            background: #fce3ee;
+            color: #bd4d82;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 38px;
+            margin: 0 auto 22px;
+        }
+
+        h1 {
+            color: #bd4d82;
+            font-size: 30px;
+            margin-bottom: 12px;
+        }
+
+        .subtitle {
+            color: #947481;
+            margin-bottom: 35px;
+        }
+
+        .actions {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 14px 24px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+
+        .create-btn {
+            background: #d65b91;
+            color: white;
+        }
+
+        .products-btn {
+            background: #fce3ee;
+            color: #b34478;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            opacity: 0.85;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #a98a99;
+            margin-top: 40px;
+        }
+
+        @media (max-width: 500px) {
+            .profile-card {
+                padding: 35px 20px;
+            }
+
+            h1 {
+                font-size: 24px;
+            }
+
+            .actions {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">Lotus ♡</div>
+    </header>
+
+    <main class="container">
+        <div class="profile-card">
+
+            <div class="avatar">♡</div>
+
+            <h1>Welcome, {{ request.user.username }}!</h1>
+
+            <p class="subtitle">
+                Welcome to your personal Lotus shop.
+            </p>
+
+            <div class="actions">
+                <a href="{% url 'create_product' %}" class="btn create-btn">
+                    + Create Product
+                </a>
+
+                <a href="{% url 'user_products' %}" class="btn products-btn">
+                    My Products ♡
+                </a>
+            </div>
+
+        </div>
+    </main>
+
+    <footer>
+        © Lotus — with love ♡
+    </footer>
+
+</body>
+</html>

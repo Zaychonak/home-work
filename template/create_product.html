@@ -1,0 +1,265 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <form action="", method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+
+    <label for="">Product name</label>
+    <input type="text" name="name" id=""><br>
+    
+    <label for="">Product price</label>
+    <input type="number" name="price" id=""><br>
+
+    <label for="">New product</label>
+    <input type="checkbox" name="new_pro" id="" value="True"><br>
+
+    <label for="">Photo</label>
+    <input type="file" name="photo" id=""><br>
+
+     <label for="">Product category</label>
+    <select name="category" id="">
+        {% for category in category_l %}
+        <option value="{{category.id}}">{{category.name}} {{category.imeges}}</option>
+        {% endfor %}
+    </select>
+
+
+    <button type="submit">Create Product</button>
+
+    </form>
+</body>
+</html> -->
+
+
+
+
+
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Product | Lotus</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #fff7fa;
+            color: #49333d;
+            min-height: 100vh;
+        }
+
+        header {
+            background: white;
+            padding: 22px 8%;
+            border-bottom: 1px solid #f4dce7;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            color: #d65b91;
+            letter-spacing: 2px;
+        }
+
+        .container {
+            max-width: 550px;
+            margin: 45px auto;
+            padding: 0 20px;
+        }
+
+        .form-card {
+            background: white;
+            padding: 35px;
+            border: 1px solid #f3dce6;
+            border-radius: 20px;
+            box-shadow: 0 8px 25px rgba(180, 91, 130, 0.09);
+        }
+
+        h1 {
+            color: #bd4d82;
+            text-align: center;
+            font-size: 29px;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #947481;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+
+        .field {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            font-size: 14px;
+            color: #713d56;
+        }
+
+        input[type="text"],
+        input[type="number"],
+        input[type="file"],
+        select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #edcedd;
+            border-radius: 10px;
+            background: #fffafd;
+            color: #49333d;
+            outline: none;
+        }
+
+        input:focus,
+        select:focus {
+            border-color: #d65b91;
+        }
+
+        .checkbox-field {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .checkbox-field label {
+            margin: 0;
+        }
+
+        input[type="checkbox"] {
+            accent-color: #d65b91;
+            width: 17px;
+            height: 17px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 10px;
+            background: #d65b91;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 8px;
+            transition: 0.2s;
+        }
+
+        .submit-btn:hover {
+            background: #bd4d82;
+        }
+
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            text-decoration: none;
+            color: #b34478;
+            font-size: 14px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #a98a99;
+        }
+
+        @media (max-width: 500px) {
+            .form-card {
+                padding: 25px 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">Lotus ♡</div>
+    </header>
+
+    <main class="container">
+        <div class="form-card">
+
+            <h1>Create Product ♡</h1>
+            <p class="subtitle">
+                Welcome, {{ request.user.username }}!
+                Add a new product to your shop.
+            </p>
+
+            <form method="post" enctype="multipart/form-data">
+                {% csrf_token %}
+
+                <div class="field">
+                    <label for="name">Product name</label>
+                    <input type="text" name="name" id="name" required>
+                </div>
+
+                <div class="field">
+                    <label for="price">Product price</label>
+                    <input type="number" name="price" id="price"
+                           min="0" step="any" required>
+                </div>
+
+                <div class="field checkbox-field">
+                    <input type="checkbox" name="new_pro"
+                           id="new_pro" value="True">
+                    <label for="new_pro">New product</label>
+                </div>
+
+                <div class="field">
+                    <label for="photo">Product photo</label>
+                    <input type="file" name="photo" id="photo"
+                           accept="image/*">
+                </div>
+
+                <div class="field">
+                    <label for="category">Product category</label>
+                    <select name="category" id="category" required>
+                        {% for category in category_l %}
+                            <option value="{{ category.id }}">
+                                {{ category.name }}
+                            </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <button type="submit" class="submit-btn">
+                    Create Product ♡
+                </button>
+            </form>
+
+            <a href="{% url 'profile' %}" class="back-link">
+                ← Back to profile
+            </a>
+
+        </div>
+    </main>
+
+    <footer>
+        © Lotus — with love ♡
+    </footer>
+
+</body>
+</html>

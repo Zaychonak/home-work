@@ -1,0 +1,226 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Register</h1>
+    {% if error %}
+    <p style="color: rede;"> {{ error }}</p>
+    {% endif %}
+    <form action="" method="post">
+    {% csrf_token %}
+        <label for="">UseName:</label>
+        <input type="text" name="username" id=""><br>
+
+        <label for="">Password</label>
+        <input type="password1" name="password1" id=""><br>
+
+        <label for="">Confirm password</label>
+        <input type="password2" name="password2" id=""><br>
+
+        <button type="submit">Register</button>
+    </form>
+</body>
+</html> -->
+
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register | Lotus</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #ffe4ef, #fce7f3, #fff0f5);
+            padding: 20px;
+        }
+
+        .register-container {
+            width: 100%;
+            max-width: 420px;
+            background: white;
+            padding: 40px 35px;
+            border-radius: 25px;
+            box-shadow: 0 15px 45px rgba(190, 70, 120, 0.15);
+            text-align: center;
+        }
+
+        .logo {
+            font-size: 42px;
+            margin-bottom: 10px;
+        }
+
+        h1 {
+            color: #c44575;
+            font-size: 30px;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: #999;
+            font-size: 14px;
+            margin-bottom: 28px;
+        }
+
+        .form-group {
+            text-align: left;
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            color: #75445b;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px 15px;
+            border: 1px solid #f1c6d8;
+            border-radius: 12px;
+            outline: none;
+            font-size: 15px;
+            background: #fffafd;
+            transition: 0.3s;
+        }
+
+        input:focus {
+            border-color: #e66a9b;
+            box-shadow: 0 0 0 3px rgba(230, 106, 155, 0.12);
+        }
+
+        .error {
+            color: #c62855;
+            background: #fff0f4;
+            border-radius: 10px;
+            padding: 12px;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #ed78a6, #d94b85);
+            color: white;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 6px 15px rgba(217, 75, 133, 0.2);
+            transition: 0.3s;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 9px 20px rgba(217, 75, 133, 0.3);
+        }
+
+        .footer {
+            margin-top: 25px;
+            color: #999;
+            font-size: 14px;
+        }
+
+        .footer a {
+            color: #d94b85;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .footer a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="register-container">
+        <div class="logo">🌸</div>
+
+        <h1>Create Account</h1>
+        <p class="subtitle">Join the Lotus family</p>
+
+        {% if error %}
+            <p class="error">{{ error }}</p>
+        {% endif %}
+
+        <form action="" method="post">
+            {% csrf_token %}
+
+            <div class="form-group">
+                <label for="username">Username</label>
+                <input
+                    type="text"
+                    name="username"
+                    id="username"
+                    placeholder="Choose a username"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="password1">Password</label>
+                <input
+                    type="password"
+                    name="password1"
+                    id="password1"
+                    placeholder="Create a password"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="password2">Confirm password</label>
+                <input
+                    type="password"
+                    name="password2"
+                    id="password2"
+                    placeholder="Repeat your password"
+                    required
+                >
+            </div>
+            <div class="form-group">
+                <label for="Email">Email</label>
+                <input
+                    type="email"
+                    name="email"
+                    id=""
+                    placeholder="Enter your Email..."
+                    required
+                >
+            </div>
+
+            <button type="submit">Register ♡</button>
+        </form>
+
+        <div class="footer">
+            Already have an account?
+            <a href="{% url 'login_user' %}">Login</a>
+        </div>
+    </div>
+</body>
+</html>

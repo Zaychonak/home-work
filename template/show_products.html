@@ -1,0 +1,654 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+        <img src="{{ products.images.url }}" alt="" width="200px">
+        <p>{{ products.name }}</p>
+        <p>{{ products.price }}</p>
+        <p>{{ products.new_pro }}</p>
+
+        <form action="" method="post">
+            {% csrf_token %}
+             
+            <label for="">Name</label>
+            <input type="text" name="name" id="">
+
+            <label for="">Coment</label>
+            <input type="text" name="comment" id="">
+            
+            <select name="stars">
+                <option value="5">⭐⭐⭐⭐⭐</option>
+                <option value="4">⭐⭐⭐⭐</option>
+                <option value="3">⭐⭐⭐</option>
+                <option value="2">⭐⭐</option>
+                <option value="1">⭐</option>
+            </select>
+            <button type="submit">Otziv</button>
+
+        </form>
+</body>
+</html> -->
+
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{{ products.name }} | Lotus</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --pink: #f34c70;
+            --bg: #fff6f8;
+            --border: #f1dce2;
+            --text: #211c20;
+            --muted: #81767b;
+            --white: #fff;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .container {
+            width: min(1050px, 92%);
+            margin: auto;
+        }
+
+        header {
+            background: white;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .header {
+            min-height: 75px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 27px;
+            font-weight: 700;
+        }
+
+        .logo span {
+            display: inline-grid;
+            place-items: center;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            margin-right: 6px;
+            background: var(--pink);
+            color: white;
+            font: 14px 'Inter', sans-serif;
+        }
+
+        .nav {
+            display: flex;
+            gap: 24px;
+            font-size: 13px;
+        }
+
+        .nav a:hover {
+            color: var(--pink);
+        }
+
+        .breadcrumbs {
+            padding: 28px 0;
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .breadcrumbs a:hover {
+            color: var(--pink);
+        }
+
+        h1, h2, h3 {
+            font-family: 'Playfair Display', serif;
+        }
+
+        .product-layout {
+            display: grid;
+            grid-template-columns: 1.05fr 1fr;
+            gap: 45px;
+            align-items: start;
+            padding-bottom: 65px;
+        }
+
+        .product-image {
+            height: 470px;
+            overflow: hidden;
+            border-radius: 18px;
+            background: #f5e4e9;
+            border: 1px solid var(--border);
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .product-info {
+            padding-top: 12px;
+        }
+
+        .eyebrow {
+            color: var(--pink);
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 16px;
+        }
+
+        h1 {
+            font-size: clamp(30px, 4vw, 42px);
+            line-height: 1.25;
+            margin-bottom: 16px;
+        }
+
+        .category {
+            color: var(--muted);
+            font-size: 13px;
+            margin-bottom: 22px;
+        }
+
+        .price {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .price span {
+            color: var(--pink);
+            font-size: 17px;
+        }
+
+        .description {
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.9;
+            padding: 20px 0;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 22px;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+
+        .feature {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 13px;
+            font-size: 11px;
+            color: var(--muted);
+        }
+
+        .feature strong {
+            display: block;
+            color: var(--text);
+            margin-top: 7px;
+            font-size: 12px;
+        }
+
+        .primary-btn {
+            display: inline-block;
+            padding: 14px 20px;
+            border: none;
+            border-radius: 9px;
+            background: var(--pink);
+            color: white;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: .2s;
+        }
+
+        .primary-btn:hover {
+            background: #dc365b;
+            transform: translateY(-2px);
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-left: 14px;
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .back-link:hover {
+            color: var(--pink);
+        }
+
+        /* REVIEWS */
+
+        .reviews-section {
+            padding: 45px 0 70px;
+            border-top: 1px solid var(--border);
+        }
+
+        .section-heading {
+            margin-bottom: 28px;
+        }
+
+        .section-heading h2 {
+            font-size: 31px;
+            margin-bottom: 10px;
+        }
+
+        .section-heading p {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .reviews-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            align-items: start;
+        }
+
+        .review-form {
+            padding: 25px;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 15px;
+        }
+
+        .review-form h3 {
+            font-size: 23px;
+            margin-bottom: 8px;
+        }
+
+        .form-description {
+            color: var(--muted);
+            font-size: 12px;
+            margin-bottom: 22px;
+            line-height: 1.7;
+        }
+
+        .field {
+            margin-bottom: 17px;
+        }
+
+        .field label {
+            display: block;
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .field input,
+        .field textarea,
+        .field select {
+            width: 100%;
+            padding: 12px 13px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            background: #fffafb;
+            color: var(--text);
+            font: 13px 'Inter', sans-serif;
+            outline: none;
+        }
+
+        .field textarea {
+            min-height: 110px;
+            resize: vertical;
+        }
+
+        .field input:focus,
+        .field textarea:focus,
+        .field select:focus {
+            border-color: var(--pink);
+        }
+
+        .review-list {
+            display: grid;
+            gap: 14px;
+        }
+
+        .review-card {
+            padding: 20px;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 13px;
+        }
+
+        .review-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .review-name {
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .review-stars {
+            color: #f5a623;
+            font-size: 13px;
+            letter-spacing: 2px;
+        }
+
+        .review-comment {
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.8;
+            overflow-wrap: anywhere;
+        }
+
+        .empty-reviews {
+            padding: 30px 20px;
+            text-align: center;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 13px;
+        }
+
+        .empty-reviews div {
+            font-size: 32px;
+            margin-bottom: 12px;
+        }
+
+        .empty-reviews p {
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.8;
+        }
+
+        footer {
+            background: white;
+            border-top: 1px solid var(--border);
+            padding: 25px 0;
+        }
+
+        .footer-inner {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        @media (max-width: 750px) {
+            .product-layout {
+                grid-template-columns: 1fr;
+                gap: 25px;
+            }
+
+            .product-image {
+                height: 380px;
+            }
+
+            .reviews-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 500px) {
+            .header {
+                flex-wrap: wrap;
+                padding: 15px 0;
+            }
+
+            .nav {
+                gap: 13px;
+                font-size: 11px;
+            }
+
+            .product-image {
+                height: 300px;
+            }
+
+            .product-info h1 {
+                font-size: 32px;
+            }
+
+            .review-form {
+                padding: 18px;
+            }
+
+            .footer-inner {
+                flex-direction: column;
+            }
+
+            .back-link {
+                margin: 15px 0 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="container header">
+        <a href="{% url 'home' %}" class="logo">
+            <span>L</span>Lotus
+        </a>
+
+        <nav class="nav">
+            <a href="{% url 'home' %}">Главная</a>
+            <a href="{% url 'show_all_categories' %}">Категории</a>
+            <a href="{% url 'show_all_products' %}">Каталог</a>
+        </nav>
+    </div>
+</header>
+
+<main class="container">
+
+    <div class="breadcrumbs">
+        <a href="{% url 'home' %}">Главная</a>
+        <span> / </span>
+        <a href="{% url 'show_all_products' %}">Каталог</a>
+        <span> / {{ products.name }}</span>
+    </div>
+
+    <section class="product-layout">
+
+        <div class="product-image">
+            {% if products.images %}
+                <img src="{{ products.images.url }}"
+                     alt="{{ products.name }}">
+            {% else %}
+                <div style="height:100%;display:grid;place-items:center;font-size:90px;">
+                    💐
+                </div>
+            {% endif %}
+        </div>
+
+        <div class="product-info">
+
+            <div class="eyebrow">Коллекция Lotus</div>
+
+            <h1>{{ products.name }}</h1>
+
+            <p class="category">
+                Категория: {{ products.category.name }}
+            </p>
+
+            <div class="price">
+                {{ products.price }} <span>сомони</span>
+            </div>
+
+            <div class="description">
+                Красивый выбор для особенного момента.
+                Подарите близким радость, нежность и приятные эмоции
+                вместе с Lotus.
+            </div>
+
+            <div class="features">
+                <div class="feature">
+                    🌸 Коллекция
+                    <strong>{{ products.category.name }}</strong>
+                </div>
+
+                <div class="feature">
+                    ✨ Статус
+                    <strong>
+                        {% if products.new_pro %}
+                            Новинка
+                        {% else %}
+                            Коллекция Lotus
+                        {% endif %}
+                    </strong>
+                </div>
+            </div>
+
+            <a href="#reviews" class="primary-btn">
+                Оставить отзыв ♡
+            </a>
+
+            <br>
+
+            <a href="{% url 'show_all_products' %}" class="back-link">
+                ← Вернуться в каталог
+            </a>
+
+        </div>
+
+    </section>
+
+    <section class="reviews-section" id="reviews">
+
+        <div class="section-heading">
+            <div class="eyebrow">Мнения покупателей</div>
+            <h2>Отзывы о товаре</h2>
+            <p>Поделитесь впечатлениями и помогите другим выбрать букет.</p>
+        </div>
+
+        <div class="reviews-layout">
+
+            <form action="" method="post" class="review-form">
+                {% csrf_token %}
+
+                <h3>Ваш отзыв ♡</h3>
+
+                <p class="form-description">
+                    Расскажите, что вам понравилось в этом товаре.
+                </p>
+
+                <div class="field">
+                    <label for="name">Ваше имя</label>
+                    <input
+                        type="text"
+                        name="name"
+                        id="name"
+                        placeholder="Введите имя"
+                        required
+                    >
+                </div>
+
+                <div class="field">
+                    <label for="comment">Комментарий</label>
+                    <textarea
+                        name="comment"
+                        id="comment"
+                        placeholder="Поделитесь впечатлениями..."
+                    ></textarea>
+                </div>
+
+                <div class="field">
+                    <label for="stars">Ваша оценка</label>
+                    <select name="stars" id="stars">
+                        <option value="5">★★★★★ — Отлично</option>
+                        <option value="4">★★★★☆ — Хорошо</option>
+                        <option value="3">★★★☆☆ — Нормально</option>
+                        <option value="2">★★☆☆☆ — Не очень</option>
+                        <option value="1">★☆☆☆☆ — Плохо</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="primary-btn">
+                    Опубликовать отзыв →
+                </button>
+            </form>
+
+            <div class="review-list">
+
+                {% for review in otsiv %}
+
+                    <article class="review-card">
+                        <div class="review-top">
+                            <span class="review-name">
+                                {{ review.name }}
+                            </span>
+
+                            <span class="review-stars">
+                                {% if review.stars >= 1 %}★{% endif %}{% if review.stars >= 2 %}★{% endif %}{% if review.stars >= 3 %}★{% endif %}{% if review.stars >= 4 %}★{% endif %}{% if review.stars >= 5 %}★{% endif %}
+                            </span>
+                        </div>
+
+                        <p class="review-comment">
+                            {{ review.comment|default:"Покупатель оставил оценку без комментария." }}
+                        </p>
+                    </article>
+
+                {% empty %}
+
+                    <div class="empty-reviews">
+                        <div>🌷</div>
+                        <h3>Пока нет отзывов</h3>
+                        <p>
+                            Будьте первым, кто поделится впечатлениями
+                            об этом товаре.
+                        </p>
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+<footer>
+    <div class="container footer-inner">
+        <span>© 2026 Lotus — создано с любовью ♡</span>
+        <a href="{% url 'home' %}">Вернуться на главную ↑</a>
+    </div>
+</footer>
+
+</body>
+</html>
